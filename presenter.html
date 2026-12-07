@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172e25">
+  <title>THEOKRATÍA · Painel do apresentador</title>
+  <link rel="stylesheet" href="src/presenter.css">
+  <script defer src="src/content.js"></script>
+  <script defer src="src/presenter.js"></script>
+</head>
+<body class="ps-window">
+  <header class="ps-header">
+    <div class="ps-brand"><span class="ps-signet" aria-hidden="true">Θ</span><div><strong>THEOKRATÍA</strong><small>Painel do apresentador</small></div></div>
+    <div class="ps-header-right"><span id="ps-link" role="status">Conectando à projeção…</span><button type="button" class="ps-quiet" id="ps-team">Configurar grupo</button></div>
+  </header>
+  <div class="ps-disconnected" id="ps-disconnected" hidden>Para conectar, <a href="index.html" target="_blank" rel="noopener">abra a apresentação</a> e escolha “Modo apresentador” no menu.</div>
+  <main class="ps-main">
+    <section class="ps-nav" aria-label="Projeção">
+      <div><span class="ps-label">Percurso</span><label class="ps-sr" for="ps-mode">Modalidade da apresentação</label><select id="ps-mode"><option value="full">Apresentação completa</option><option value="short">Apresentação resumida</option></select></div>
+      <div class="ps-nav-center"><button class="ps-quiet" id="ps-prev" type="button">Voltar</button><span id="ps-count" aria-live="polite">— / 20</span><button class="ps-solid" id="ps-next" type="button">Avançar</button></div>
+      <div class="ps-clock"><div><span class="ps-label">Cronômetro</span><strong id="ps-clock" role="timer">00:00</strong></div><button class="ps-quiet" type="button" id="ps-clock-toggle">Iniciar</button><button type="button" class="ps-icon" id="ps-clock-reset" aria-label="Zerar cronômetro" title="Zerar cronômetro">↺</button></div>
+    </section>
+    <div class="ps-columns">
+      <div class="ps-left">
+        <article class="ps-current" id="ps-current">
+          <div class="ps-caption"><span class="ps-label" id="ps-location">Slide em projeção</span><h1 id="ps-title">Aguardando a apresentação</h1><p id="ps-summary"></p></div>
+        </article>
+        <section class="ps-next-card" aria-labelledby="ps-next-label"><div id="ps-thumbnail" class="ps-next-image"></div><div><span class="ps-label" id="ps-next-label">Próxima transição</span><h2 id="ps-next-title">—</h2><p id="ps-next-summary"></p></div></section>
+        <section class="ps-timing"><label for="ps-target"><span class="ps-label">Tempo estimado do percurso</span><span class="ps-target-field"><input id="ps-target" type="number" min="1" max="240" inputmode="numeric" value="22"><span>minutos</span></span></label><div class="ps-balance"><span class="ps-label" id="ps-balance-label">Tempo disponível</span><strong id="ps-balance">22:00</strong></div></section>
+      </div>
+      <div class="ps-right">
+        <section class="ps-script" aria-labelledby="ps-script-heading"><div class="ps-byline"><span class="ps-label">Responsável</span><span id="ps-owner">A definir</span></div><h2 id="ps-script-heading">Roteiro oral</h2><p id="ps-script"></p><div id="ps-keywords" class="ps-keywords" aria-label="Palavras-chave"></div></section>
+        <section class="ps-private"><label for="ps-note"><span class="ps-label">Visíveis nesta janela</span><strong>Notas privadas</strong></label><textarea id="ps-note" maxlength="12000" placeholder="Anote uma pergunta, um exemplo ou uma passagem de fala…"></textarea><small id="ps-note-status" role="status">Cada slide tem suas próprias notas.</small></section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
